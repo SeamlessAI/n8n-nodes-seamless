@@ -51,9 +51,6 @@ tmp-build
 .idea
 .DS_Store
 
-# Cursor: share skills and rules, keep local state out
-.cursor/*
-!.cursor/rules/
-!.cursor/skills/
+.cursor/
 
 .playwright-mcp
