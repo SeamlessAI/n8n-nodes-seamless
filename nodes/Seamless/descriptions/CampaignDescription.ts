@@ -191,10 +191,10 @@ const campaignFields: INodeProperties[] = [
 					'Comma-separated saved contact IDs (from Get My Contacts) to add inline. Max 500. Preferred over a separate Add Contacts call when building a new campaign.',
 			},
 			campaignDailySendLimitsField(
-				"This campaign's daily send limit on each linked email account (each Email Account ID must also be in Email Account IDs). Accounts not listed keep the default allocation. Requires the campaign send limits feature; otherwise the request is rejected.",
+				"This campaign's daily send limit on each linked email account (each Email Account ID must also be in Email Account IDs). Accounts not listed keep the default allocation.",
 			),
 			campaignDailyTaskLimitsField(
-				'Per-day task limits for the inline Steps: how many contacts may become due on each cadence day. Due Day must match a step and Daily Task Limit must be at least the number of steps on that day, otherwise the request fails before anything is created. Days not listed receive the default for organizations on campaign send limits and stay unlimited for everyone else. Requires the campaign send limits feature.',
+				'Per-day task limits for the inline Steps: how many contacts may become due on each cadence day. Due Day must match a step and Daily Task Limit must be at least the number of steps on that day, otherwise the request fails before anything is created. Days not listed receive the default.',
 			),
 			{
 				displayName: 'Email Account IDs',
@@ -210,7 +210,7 @@ const campaignFields: INodeProperties[] = [
 				type: 'boolean',
 				default: false,
 				description:
-					'Whether the per-day task limits apply (default false). Off means no daily task cap on any step; email steps still follow the inbox send limits. The stored Daily Task Limits are kept. Requires the campaign send limits feature.',
+					'Whether the per-day task limits apply (default false). Off means no daily task cap on any step; email steps still follow the inbox send limits. The stored Daily Task Limits are kept.',
 			},
 		],
 	},
@@ -226,10 +226,10 @@ const campaignFields: INodeProperties[] = [
 		},
 		options: [
 			campaignDailySendLimitsField(
-				"This campaign's daily send limit on linked email accounts. Accounts not listed keep their current limit; unlinked accounts are rejected (link them via Email Account IDs first). Can be changed in any campaign state and takes effect at once. Requires the campaign send limits feature.",
+				"This campaign's daily send limit on linked email accounts. Accounts not listed keep their current limit; unlinked accounts are rejected (link them via Email Account IDs first). Can be changed in any campaign state and takes effect at once.",
 			),
 			campaignDailyTaskLimitsField(
-				"Per-day task limits: how many contacts may become due on each cadence day. Due Day must match a step and Daily Task Limit must be at least the number of steps on that day; a day with an email step cannot exceed the summed daily send limit of every linked account, connected or not (dailySendCapacity counts only connected ones). Can be changed in any campaign state and takes effect at once. Requires the campaign send limits feature.",
+				"Per-day task limits: how many contacts may become due on each cadence day. Due Day must match a step and Daily Task Limit must be at least the number of steps on that day; a day with an email step cannot exceed the summed daily send limit of every linked account, connected or not (dailySendCapacity counts only connected ones). Can be changed in any campaign state and takes effect at once.",
 			),
 			{
 				displayName: 'Email Account IDs',
@@ -245,7 +245,7 @@ const campaignFields: INodeProperties[] = [
 				type: 'boolean',
 				default: false,
 				description:
-					'Whether the per-day task limits apply. Off means no daily task cap on any step; email steps still follow the inbox send limits. The stored Daily Task Limits are kept; a change takes effect at once in any campaign state. Requires the campaign send limits feature.',
+					'Whether the per-day task limits apply. Off means no daily task cap on any step; email steps still follow the inbox send limits. The stored Daily Task Limits are kept; a change takes effect at once in any campaign state.',
 			},
 			{
 				displayName: 'Is Public',
