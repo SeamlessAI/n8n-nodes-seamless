@@ -32,7 +32,7 @@ const listOperations: INodeProperties[] = [
 				value: 'getContacts',
 				action: 'Get list contacts',
 				description:
-					'Retrieve the saved contacts that belong to a contact list, with contactId, name, title, and company for each member. Paginated by an opaque cursor; the server reports total and pagination.nextCursor.',
+					'Retrieve the saved contacts in a contact list, with contact ID, name, job title, and company for each member. Paginated by an opaque cursor; the server reports total and pagination.nextCursor.',
 			},
 			{
 				name: 'Get Many',
