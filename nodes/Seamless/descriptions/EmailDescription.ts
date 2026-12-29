@@ -12,7 +12,8 @@ const emailOperations: INodeProperties[] = [
 				name: 'Create Draft',
 				value: 'createDraft',
 				action: 'Create email draft',
-				description: 'Create a new email draft for a contact',
+				description:
+					'Create a new email draft for a contact. It is not sent until Send Draft, unless Schedule At is set: then it sends on its own at that time. A draft needs a subject, a body or a Template ID, and both a subject and a body to be scheduled or sent.',
 			},
 			{
 				name: 'Get Draft',
@@ -24,15 +25,14 @@ const emailOperations: INodeProperties[] = [
 				name: 'Preview',
 				value: 'preview',
 				action: 'Preview email',
-				description:
-					'Send a preview of an email to a specified address',
+				description: 'Send a preview of an email to a specified address',
 			},
 			{
 				name: 'Send',
 				value: 'send',
 				action: 'Send email',
 				description:
-					'Send an email immediately to a contact. If a send limit was reached or the provider failed temporarily, the email is queued instead: status is SCHEDULED or RETRYING and it will send on its own, so do not send it again.',
+					"Send an email immediately to a contact. If a send limit was reached or the provider failed temporarily, the email is queued instead: status is SCHEDULED or RETRYING and it will send on its own, so do not send it again. With a Template ID, merge tags in the subject are filled in for the contact, and so are the template body's when the template was made in the app's template editor; the send fails if the contact has no value for one.",
 			},
 			{
 				name: 'Send Bulk',
@@ -52,7 +52,8 @@ const emailOperations: INodeProperties[] = [
 				name: 'Update Draft',
 				value: 'updateDraft',
 				action: 'Update email draft',
-				description: 'Update properties of an email draft',
+				description:
+					'Update properties of an email draft. A new body is sent as written: its merge tags are not filled in. Merge tags in the subject of a draft made from a template are filled in when it is sent or scheduled, and that fails if the contact has no value for one.',
 			},
 		],
 		default: 'send',
@@ -209,8 +210,7 @@ const emailFields: INodeProperties[] = [
 		name: 'simplify',
 		type: 'boolean',
 		default: true,
-		description:
-			'Whether to return a simplified version of the response instead of the raw data',
+		description: 'Whether to return a simplified version of the response instead of the raw data',
 		displayOptions: {
 			show: { resource: ['email'], operation: ['getDraft'] },
 		},
@@ -282,6 +282,7 @@ const emailFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				typeOptions: { rows: 5 },
+				description: "Email body. Defaults to the template's body when a Template ID is set.",
 			},
 			{
 				displayName: 'CC',
@@ -296,7 +297,8 @@ const emailFields: INodeProperties[] = [
 				name: 'scheduleAt',
 				type: 'dateTime',
 				default: '',
-				description: 'When to send the email (ISO 8601)',
+				description:
+					'When to send the email (ISO 8601). The draft then sends on its own and needs both a subject and a body.',
 				displayOptions: {
 					show: { '/operation': ['createDraft'] },
 				},
@@ -306,12 +308,15 @@ const emailFields: INodeProperties[] = [
 				name: 'subject',
 				type: 'string',
 				default: '',
+				description: "Email subject. Defaults to the template's subject when a Template ID is set.",
 			},
 			{
 				displayName: 'Template ID',
 				name: 'templateId',
 				type: 'number',
 				default: 0,
+				description:
+					'Template that provides the subject and body when they are not set. An AI prompt template provides neither.',
 			},
 		],
 	},
@@ -338,6 +343,7 @@ const emailFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				typeOptions: { rows: 5 },
+				description: 'New email body. It is sent as written: its merge tags are not filled in.',
 			},
 			{
 				displayName: 'CC',
